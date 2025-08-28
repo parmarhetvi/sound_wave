@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundWave - Music Streaming</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Mobile Navigation Toggle -->
+    <div class="mobile-nav-toggle">
+        <i class="fas fa-bars"></i>
+    </div>
+
+    <!-- Floating emojis for background animation -->
+    <div id="emoji-container"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h1><i class="fas fa-music"></i> <span>SoundWave</span></h1>
+        </div>
+        <ul class="nav-links">
+            <li class="active" data-page="home"><a href="#home"><i class="fas fa-home"></i> <span>Home</span></a></li>
+            <li data-page="search"><a href="#search"><i class="fas fa-search"></i> <span>Search</span></a></li>
+            <li data-page="library"><a href="#library"><i class="fas fa-book"></i> <span>Your Library</span></a></li>
+            <li data-page="create-playlist"><a href="#create-playlist"><i class="fas fa-plus-square"></i> <span>Create Playlist</span></a></li>
+            <li data-page="liked-songs"><a href="#liked-songs"><i class="fas fa-heart"></i> <span>Liked Songs</span></a></li>
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="home" class="page-content active">
+            <div class="topbar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for songs, artists, or podcasts">
+                </div>
+                <div class="user-profile">
+                    <img src="githubprofile.jpg" alt="User">
+                    <span>Hetvi</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+            </div>
+
+            <h2 class="section-title">Recently Played</h2>
+            <div class="playlist-grid">
+                <div class="playlist-card" data-song="raanjhana">
+                    <div class="card-img">
+                        <img src="raanjhan.jpg" alt="Album Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">RAANJHAN</h3>
+                    <p class="card-desc">"Raanjhan is a soulful love song with heartfelt lyrics and soothing music, perfect for romantic moments."</p>
+                </div>
+                <div class="playlist-card" data-song="bardali">
+                    <div class="card-img">
+                        <img src="bardali.jpg" alt="Album Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">BARDAIL</h3>
+                    <p class="card-desc">"Bardail is a soulful love song with heartfelt lyrics and soothing music."</p>
+                </div>
+                <div class="playlist-card" data-song="sanam_teri_kasam">
+                    <div class="card-img">
+                        <img src="sanam_teri_kasam.jpg" alt="Album Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">SANAM TERI KASAM</h3>
+                    <p class="card-desc">"Sanam Teri Kasam is a romantic song filled with love and heartfelt emotions, perfect for expressing deep feelings."</p>
+                </div>
+                <div class="playlist-card" data-song="rock">
+                    <div class="card-img">
+                        <img src="o_sajni_re.jpg" alt="Album Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">O Sajni re</h3>
+                    <p class="card-desc">"Sajni Re is a heartfelt romantic melody."</p>
+                </div>
+                <div class="playlist-card" data-song="chill">
+                    <div class="card-img">
+                        <img src="o_mahi.jpg" alt="Album Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">O Maahi</h3>
+                    <p class="card-desc">"O Maahi is a soulful love song with soothing melodies."</p>
+                </div>
+                <div class="playlist-card" data-song="latin">
+                    <div class="card-img">
+                        <img src="paon_ki_jutti.jpg" alt="Album Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Paon ki jutti</h3>
+                    <p class="card-desc">"Paon Ki Jutti is a lively and fun Punjabi wedding song."</p>
+                </div>
+            </div>
+
+            <h2 class="section-title">Made For Hetvi</h2>
+            <div class="playlist-grid">
+                <div class="playlist-card" data-song="discover">
+                    <div class="card-img">
+                        <img src="https://source.unsplash.com/random/300x300/?discover" alt="Album Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Discover Weekly</h3>
+                    <p class="card-desc">Your weekly mixtape of fresh music</p>
+                </div>
+                <div class="playlist-card" data-song="radar">
+                    <div class="card-img">
+                        <img src="https://source.unsplash.com/random/300x300/?radar" alt="Album Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Release Radar</h3>
+                    <p class="card-desc">Catch all the latest music from artists you follow</p>
+                </div>
+                <div class="playlist-card" data-song="mix1">
+                    <div class="card-img">
+                        <img src="https://source.unsplash.com/random/300x300/?mix" alt="Album Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Daily Mix 1</h3>
+                    <p class="card-desc">Made for Hetvi based on listening history</p>
+                </div>
+                <div class="playlist-card" data-song="mix2">
+                    <div class="card-img">
+                        <img src="https://source.unsplash.com/random/300x300/?daily" alt="Album Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Daily Mix 2</h3>
+                    <p class="card-desc">Made for Hetvi based on listening history</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Page -->
+        <div id="search" class="page-content">
+            <div class="topbar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for songs, artists, or podcasts">
+                </div>
+                <div class="user-profile">
+                    <img src="githubprofile.jpg" alt="User">
+                    <span>Hetvi</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+            </div>
+
+            <h2 class="section-title">Browse All</h2>
+            <div class="search-categories">
+                <div class="category-card" style="background: linear-gradient(to bottom, #8d67ab, #121212);">
+                    <h3 class="category-title">Podcasts</h3>
+                    <img src="https://source.unsplash.com/random/200x200/?podcast" alt="Podcasts" class="category-image">
+                </div>
+                <div class="category-card" style="background: linear-gradient(to bottom, #477d95, #121212);">
+                    <h3 class="category-title">New Releases</h3>
+                    <img src="https://source.unsplash.com/random/200x200/?album" alt="New Releases" class="category-image">
+                </div>
+                <div class="category-card" style="background: linear-gradient(to bottom, #f037a5, #121212);">
+                    <h3 class="category-title">Chill</h3>
+                    <img src="https://source.unsplash.com/random/200x200/?chill" alt="Chill" class="category-image">
+                </div>
+                <div class="category-card" style="background: linear-gradient(to bottom, #af2896, #121212);">
+                    <h3 class="category-title">Mood</h3>
+                    <img src="https://source.unsplash.com/random/200x200/?mood" alt="Mood" class="category-image">
+                </div>
+                <div class="category-card" style="background: linear-gradient(to bottom, #1e3164, #121212);">
+                    <h3 class="category-title">Hip-Hop</h3>
+                    <img src="https://source.unsplash.com/random/200x200/?hiphop" alt="Hip-Hop" class="category-image">
+                </div>
+                <div class="category-card" style="background: linear-gradient(to bottom, #ba5d08, #121212);">
+                    <h3 class="category-title">Rock</h3>
+                    <img src="https://source.unsplash.com/random/200x200/?rock" alt="Rock" class="category-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Library Page -->
+        <div id="library" class="page-content">
+            <div class="topbar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search in Your Library">
+                </div>
+                <div class="user-profile">
+                    <img src="githubprofile.jpg" alt="User">
+                    <span>Hetvi</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+            </div>
+
+            <div class="library-filters">
+                <button class="filter-btn active">Playlists</button>
+                <button class="filter-btn">Artists</button>
+                <button class="filter-btn">Albums</button>
+                <button class="filter-btn">Podcasts</button>
+            </div>
+
+            <h2 class="section-title">Hetvi's Playlists</h2>
+            <div class="playlist-grid">
+                <div class="playlist-card" data-song="workout">
+                    <div class="card-img">
+                        <img src="https://source.unsplash.com/random/300x300/?workout" alt="Playlist Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Workout Mix</h3>
+                    <p class="card-desc">By Hetvi • 25 songs</p>
+                </div>
+                <div class="playlist-card" data-song="chill">
+                    <div class="card-img">
+                        <img src="https://source.unsplash.com/random/300x300/?chill" alt="Playlist Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Chill Vibes</h3>
+                    <p class="card-desc">By Hetvi • 18 songs</p>
+                </div>
+                <div class="playlist-card" data-song="roadtrip">
+                    <div class="card-img">
+                        <img src="https://source.unsplash.com/random/300x300/?roadtrip" alt="Playlist Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Road Trip</h3>
+                    <p class="card-desc">By Hetvi • 32 songs</p>
+                </div>
+                <div class="playlist-card" data-song="party">
+                    <div class="card-img">
+                        <img src="https://source.unsplash.com/random/300x300/?party" alt="Playlist Cover">
+                        <div class="play-button">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">Party Time</h3>
+                    <p class="card-desc">By Hetvi • 45 songs</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Playlist Page -->
+        <div id="create-playlist" class="page-content">
+            <div class="topbar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for songs, artists, or podcasts">
+                </div>
+                <div class="user-profile">
+                    <img src="githubprofile.jpg" alt="User">
+                    <span>Hetvi</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+            </div>
+
+            <h2 class="section-title">Create Playlist</h2>
+
+            <div class="create-playlist-form">
+                <div class="form-group">
+                    <label for="playlist-name">Playlist Name</label>
+                    <input type="text" id="playlist-name" placeholder="My Awesome Playlist">
+                </div>
+                <div class="form-group">
+                    <label for="playlist-description">Description</label>
+                    <textarea id="playlist-description" placeholder="Tell us about your playlist"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="playlist-image">Cover Image (URL)</label>
+                    <input type="text" id="playlist-image" placeholder="https://example.com/image.jpg">
+                </div>
+                <button class="create-btn">Create Playlist</button>
+            </div>
+        </div>
+
+        <!-- Liked Songs Page -->
+        <div id="liked-songs" class="page-content">
+            <div class="topbar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search in Liked Songs">
+                </div>
+                <div class="user-profile">
+                    <img src="githubprofile.jpg" alt="User">
+                    <span>Hetvi</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+            </div>
+
+            <div class="liked-songs-header">
+                <img src="https://source.unsplash.com/random/300x300/?heart" alt="Liked Songs">
+                <div class="header-info">
+                    <p>PLAYLIST</p>
+                    <h1>Liked Songs</h1>
+                    <p>Hetvi • 127 songs • 8 hr 14 min</p>
+                </div>
+            </div>
+
+            <div class="playlist-actions">
+                <div class="control-buttons">
+                    <i class="fas fa-play-circle" style="font-size: 48px;"></i>
+                </div>
+            </div>
+
+            <table class="song-list">
+                <thead>
+                    <tr>
+                        <th class="song-number">#</th>
+                        <th>TITLE</th>
+                        <th>ALBUM</th>
+                        <th>DATE ADDED</th>
+                        <th class="song-duration"><i class="far fa-clock"></i></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="playing" data-song="blinding_lights">
+                        <td class="song-number"><i class="fas fa-pause"></i></td>
+                        <td>
+                            <div class="song-title">
+                                <img src="https://source.unsplash.com/random/300x300/?weeknd" alt="Album Cover">
+                                <div>
+                                    <div>Blinding Lights</div>
+                                    <div style="color: var(--text-secondary); font-size: 14px;">The Weeknd</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="song-album">After Hours</td>
+                        <td class="song-date">2 days ago</td>
+                        <td class="song-duration">3:22</td>
+                    </tr>
+                    <tr data-song="save_your_tears">
+                        <td class="song-number">2</td>
+                        <td>
+                            <div class="song-title">
+                                <img src="https://source.unsplash.com/random/300x300/?weeknd" alt="Album Cover">
+                                <div>
+                                    <div>Save Your Tears</div>
+                                    <div style="color: var(--text-secondary); font-size: 14px;">The Weeknd</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="song-album">After Hours</td>
+                        <td class="song-date">2 days ago</td>
+                        <td class="song-duration">3:35</td>
+                    </tr>
+                    <tr data-song="levitating">
+                        <td class="song-number">3</td>
+                        <td>
+                            <div class="song-title">
+                                <img src="https://source.unsplash.com/random/300x300/?dualipa" alt="Album Cover">
+                                <div>
+                                    <div>Levitating</div>
+                                    <div style="color: var(--text-secondary); font-size: 14px;">Dua Lipa</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="song-album">Future Nostalgia</td>
+                        <td class="song-date">1 week ago</td>
+                        <td class="song-duration">3:23</td>
+                    </tr>
+                    <tr data-song="stay">
+                        <td class="song-number">4</td>
+                        <td>
+                            <div class="song-title">
+                                <img src="https://source.unsplash.com/random/300x300/?justinbieber" alt="Album Cover">
+                                <div>
+                                    <div>Stay</div>
+                                    <div style="color: var(--text-secondary); font-size: 14px;">The Kid LAROI, Justin Bieber</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="song-album">F*CK LOVE 3: OVER YOU</td>
+                        <td class="song-date">3 weeks ago</td>
+                        <td class="song-duration">2:21</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <div class="now-playing">
+            <img src="https://source.unsplash.com/random/300x300/?weeknd" alt="Now Playing">
+            <div class="track-info">
+                <h4>Select a song to play</h4>
+                <p>SoundWave</p>
+            </div>
+            <i class="fas fa-heart"></i>
+        </div>
+
+        <div class="player-controls">
+            <div class="control-buttons">
+                <i class="fas fa-random"></i>
+                <i class="fas fa-step-backward" id="prev-song"></i>
+                <i class="fas fa-play-circle" id="play-pause"></i>
+                <i class="fas fa-step-forward" id="next-song"></i>
+                <i class="fas fa-redo"></i>
+            </div>
+            <div class="progress-container">
+                <span id="current-time">0:00</span>
+                <div class="progress-bar" id="progress-bar">
+                    <div class="progress" id="progress"></div>
+                    <div class="progress-handle"></div>
+                </div>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <div class="additional-controls">
+            <i class="fas fa-list"></i>
+            <i class="fas fa-laptop"></i>
+            <i class="fas fa-volume-up"></i>
+            <div class="volume-bar">
+                <div class="volume-level" id="volume-level"></div>
+            </div>
+        </div>
+
+        <!-- Hidden audio element -->
+        <audio id="audio-player"></audio>
+    </div>
+
+    <script src="script.js">
+    </script>
+</body>
+
+</html>
